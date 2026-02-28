@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Practicador Portugués</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f4f6f9;
+    padding: 40px;
+}
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    margin: auto;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+input {
+    padding: 10px;
+    width: 80%;
+    font-size: 16px;
+    margin-top: 10px;
+}
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+#resultado {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📚 Practicador de Portugués</h2>
+    <p id="pregunta"></p>
+    <input type="text" id="respuesta" placeholder="Escribe el significado">
+    <br>
+    <button onclick="verificar()">Responder</button>
+    <p id="resultado"></p>
+    <p id="progreso"></p>
+</div>
+
+<script>
+
+function normalizar(texto) {
+    return texto.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+let palabras = [
+["Cabeça","cabeza"],["Rosto","rostro"],["Testa","frente"],
+["Olho","ojo"],["Sobrancelha","ceja"],["Cílios","pestañas"],
+["Nariz","nariz"],["Bochecha","mejilla"],["Maçã do rosto","pómulo"],
+["Boca","boca"],["Lábios","labios"],["Dente","diente"],
+["Língua","lengua"],["Queixo","barbilla"],["Mandíbula","mandíbula"],
+["Orelha","oreja"],["Cabelo","cabello"],["Franja","flequillo"],
+["Barba","barba"],["Bigode","bigote"],["Pescoço","cuello"],
+["Nuca","nuca"],["Ombro","hombro"],["Peito","pecho"],
+["Seio","seno"],["Costas","espalda"],["Barriga","barriga"],
+["Cintura","cintura"],["Umbigo","ombligo"],["Quadril","cadera"],
+["Braço","brazo"],["Antebraço","antebrazo"],["Cotovelo","codo"],
+["Pulso","muñeca"],["Mão","mano"],["Palma","palma"],
+["Dedo","dedo"],["Unha","uña"],["Perna","pierna"],
+["Coxa","muslo"],["Joelho","rodilla"],["Panturrilha","pantorrilla"],
+["Tornozelo","tobillo"],["Calcanhar","talón"],["Pé","pie"],
+["Planta do pé","planta del pie"],["Dedo do pé","dedo del pie"],
+["Cérebro","cerebro"],["Coração","corazón"],["Pulmão","pulmón"],
+["Fígado","hígado"],["Rim","riñón"],["Estômago","estómago"],
+["Intestino","intestino"],["Preto","negro"],["Branco","blanco"],
+["Moreno","moreno"],["Claro","claro"],["Escuro","oscuro"],
+["Loiro","rubio"],["Castanho","castaño"],["Ruivo","pelirrojo"],
+["Grisalho","canoso"],["Azul","azul"],["Verde","verde"],
+["Cinza","gris"],["Rosado","rosado"],["Pálido","pálido"],
+["Grande","grande"],["Pequeno","pequeño"],["Alto","alto"],
+["Baixo","bajo"],["Comprido","largo"],["Curto","corto"],
+["Longo","largo"],["Enorme","enorme"],["Minúsculo","diminuto"],
+["Redondo","redondo"],["Oval","oval"],["Quadrado","cuadrado"],
+["Fino","delgado"],["Grosso","grueso"],["Curvo","curvo"],
+["Reto","recto"],["Pontudo","puntiagudo"],["Arredondado","redondeado"],
+["Estreito","estrecho"],["Largo","ancho"],["Liso","liso"],
+["Cacheado","rizado"],["Crespo","crespo"],["Ondulado","ondulado"],
+["Áspero","áspero"],["Suave","suave"],["Seco","seco"],
+["Oleoso","grasoso"],["Rugoso","rugoso"],["Macio","suave/blando"],
+["Cheio","lleno"],["Ralo","poco denso"],["Espesso","espeso"],
+["Farto","abundante"],["Calvo","calvo"],["Careca","calvo"],
+["Peludo","velludo"],["Magro","delgado"],["Gordo","gordo"],
+["Atlético","atlético"],["Forte","fuerte"],["Fraco","débil"],
+["Musculoso","musculoso"],["Robusto","robusto"],
+["Esbelto","esbelto"],["Delgado","delgado"]
+];
+
+palabras.sort(() => Math.random() - 0.5);
+
+let total = palabras.length;
+let actual = 0;
+
+function mostrarPregunta() {
+    if (palabras.length === 0) {
+        document.getElementById("pregunta").innerText = "🎉 ¡Terminaste todas correctamente!";
+        document.getElementById("resultado").innerText = "";
+        document.getElementById("progreso").innerText = "";
+        return;
+    }
+    document.getElementById("pregunta").innerText =
+        "¿Qué significa '" + palabras[0][0] + "'?";
+    document.getElementById("respuesta").value = "";
+    document.getElementById("respuesta").focus();
+    document.getElementById("progreso").innerText =
+        "Restantes: " + palabras.length;
+}
+
+function verificar() {
+    let respuestaUsuario = normalizar(document.getElementById("respuesta").value);
+    let correcta = normalizar(palabras[0][1]);
+
+    if (respuestaUsuario === correcta) {
+        document.getElementById("resultado").innerHTML = "✅ Correcto!";
+        palabras.shift();
+    } else {
+        document.getElementById("resultado").innerHTML =
+            "❌ Incorrecto. Era: " + palabras[0][1];
+        palabras.push(palabras.shift());
+    }
+
+    setTimeout(mostrarPregunta, 800);
+}
+
+mostrarPregunta();
+
+</script>
+
+</body>
+</html>
